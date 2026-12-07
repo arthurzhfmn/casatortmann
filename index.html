@@ -1,1 +1,1303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
 
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Casa Tortmann | Cafeteria e Especialidade em Tortas</title>
+
+    <!-- Google Fonts: Nunito & Pacifico -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+    link
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Tailwind CSS + Configuração da Paleta -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            corePlugins: {
+                preflight: false,
+            },
+            theme: {
+                extend: {
+                    colors: {
+                        'creme': '#FFF7F0',
+                        'rosa': '#F7D6E0',
+                        'caramelo': '#D9A066',
+                        'chocolate': '#4B2E2B',
+                        'pistache': '#B7C9A8',
+                        'branco': '#FFFFFF',
+                        'caramelo-dark': '#B5824A',
+                        'chocolate-light': '#7A5250',
+                        'creme-dark': '#F5E8DA',
+                        'pistache-dark': '#8AAA78',
+                        'pistache-light': '#DDEBD4',
+                        'chocolate-mid': '#8C6360',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Estilos Customizados -->
+    <link rel="stylesheet" href="css/custom.css">
+</head>
+
+<body class="bg-creme text-chocolate antialiased selection:bg-rosa selection:text-chocolate">
+
+    <!-- =====================================================
+         CABEÇALHO & NAVEGAÇÃO
+    ====================================================== -->
+    <header class="sticky top-0 z-40 bg-branco/95 backdrop-blur-sm border-b border-creme-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 h-20 flex items-center justify-between gap-4">
+            <!-- Marca -->
+            <a href="#hero" class="flex items-baseline gap-2 group text-decoration-none">
+                <span class="fonte-cursiva text-3xl sm:text-4xl text-caramelo transition-transform duration-300 group-hover:scale-105">Casa</span>
+                <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-chocolate">Tortmann</span>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-sm font-bold text-chocolate">
+                <a href="#secao-sobre" class="hover:text-caramelo-dark transition-colors text-decoration-none text-chocolate">Sobre</a>
+                <a href="#secao-tortas" class="hover:text-caramelo-dark transition-colors text-decoration-none text-chocolate">Tortas</a>
+                <a href="#secao-salgados" class="hover:text-caramelo-dark transition-colors text-decoration-none text-chocolate">Salgados</a>
+                <a href="#secao-bebidas" class="hover:text-caramelo-dark transition-colors text-decoration-none text-chocolate">Bebidas</a>
+                <a href="#secao-localizacao" class="hover:text-caramelo-dark transition-colors text-decoration-none text-chocolate">Localização</a>
+                <a href="#secao-contato" class="hover:text-caramelo-dark transition-colors text-decoration-none text-chocolate">Contato</a>
+            </nav>
+
+            <!-- Ação Principal + Menu Celular -->
+            <div class="flex items-center gap-3">
+                <a href="#secao-encomendas" class="botao-primario hidden sm:inline-flex rounded-full text-decoration-none">
+                    Fazer encomenda
+                </a>
+
+                <button type="button" id="btn-menu-celular" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="menu-celular" class="md:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg border border-caramelo bg-branco text-chocolate hover:bg-creme-dark transition-colors">
+                    <span class="text-xl leading-none">☰</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menu Celular -->
+        <nav id="menu-celular" aria-label="Navegação mobile" class="hidden md:hidden bg-branco border-t border-creme-dark px-6 py-4">
+            <ul class="flex flex-col gap-3 text-sm font-bold text-chocolate list-none m-0 p-0">
+                <li><a href="#secao-sobre" class="block py-1 hover:text-caramelo-dark text-decoration-none text-chocolate">Sobre</a></li>
+                <li><a href="#secao-tortas" class="block py-1 hover:text-caramelo-dark text-decoration-none text-chocolate">Tortas</a></li>
+                <li><a href="#secao-salgados" class="block py-1 hover:text-caramelo-dark text-decoration-none text-chocolate">Salgados</a></li>
+                <li><a href="#secao-bebidas" class="block py-1 hover:text-caramelo-dark text-decoration-none text-chocolate">Bebidas</a></li>
+                <li><a href="#secao-localizacao" class="block py-1 hover:text-caramelo-dark text-decoration-none text-chocolate">Localização</a></li>
+                <li><a href="#secao-contato" class="block py-1 hover:text-caramelo-dark text-decoration-none text-chocolate">Contato</a></li>
+                <li class="pt-2">
+                    <a href="#secao-encomendas" class="botao-primario w-full text-center rounded-full text-decoration-none">
+                        Fazer encomenda
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- =====================================================
+             SEÇÃO 1: HERO (CARROSSEL BOOTSTRAP COM CAPTION + MÉTRICAS)
+        ====================================================== -->
+        <section aria-label="Destaques principais">
+            <div id="hero" class="hero secao-creme-escuro relative overflow-hidden transition-colors duration-500">
+                <div id="carrossel-hero-bootstrap" class="carousel slide carousel-fade max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 pt-14 pb-8 md:pt-20 md:pb-10 min-h-[520px] md:min-h-[560px] flex flex-col justify-between relative" data-bs-ride="false">
+
+                    <!-- Indicadores Bootstrap -->
+                    <div class="carousel-indicators hero-indicadores-bs">
+                        <button type="button" data-bs-target="#carrossel-hero-bootstrap" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+                        <button type="button" data-bs-target="#carrossel-hero-bootstrap" data-bs-slide-to="1" aria-label="Slide 2"></button>
+                        <button type="button" data-bs-target="#carrossel-hero-bootstrap" data-bs-slide-to="2" aria-label="Slide 3"></button>
+                    </div>
+
+                    <!-- Slides do Carrossel Bootstrap -->
+                    <div class="carousel-inner my-auto">
+                        <!-- Slide 01 -->
+                        <div class="carousel-item active" data-fundo="var(--creme-dark)" data-legenda="BANNER 01 - TORTAS ARTESANAIS" data-contador="01 / 03">
+                            <div class="max-w-2xl mx-auto text-center px-2 sm:px-10">
+                                <p class="hero-subtitulo-topo text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] mb-4">
+                                    ARTESANAL &bull; INGREDIENTES FRESCOS
+                                </p>
+                                <h1 class="hero-titulo text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
+                                    Momentos doces
+                                    <span class="hero-destaque block fonte-cursiva font-normal mt-1">feitos com amor</span>
+                                </h1>
+                                <p class="hero-descricao mt-6 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+                                    Tortas irresistíveis, bebidas reconfortantes e salgados fresquinhos. Cada produto é preparado no mesmo dia com ingredientes selecionados e muito carinho — porque você merece o melhor.
+                                </p>
+                                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                                    <a href="#secao-tortas" class="botao-primario min-w-[175px] text-decoration-none">
+                                        Ver cardápio
+                                    </a>
+                                    <a href="#secao-encomendas" class="botao-secundario min-w-[175px] text-decoration-none">
+                                        Fazer encomenda
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="carousel-caption hero-caption-bs">
+                                <span class="hero-legenda-slide">BANNER 01 - TORTAS ARTESANAIS</span>
+                                <span class="hero-contador-slide">01 / 03</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 02 -->
+                        <div class="carousel-item" data-fundo="var(--rosa)" data-legenda="BANNER 02 - CAFÉS E BEBIDAS" data-contador="02 / 03">
+                            <div class="max-w-2xl mx-auto text-center px-2 sm:px-10">
+                                <p class="hero-subtitulo-topo text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] mb-4">
+                                    UMA PAUSA COM SABOR DE CASA
+                                </p>
+                                <h2 class="hero-titulo text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
+                                    Para cada humor,
+                                    <span class="hero-destaque block fonte-cursiva font-normal mt-1">a bebida perfeita</span>
+                                </h2>
+                                <p class="hero-descricao mt-6 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+                                    Bebidas geladas, quentes e especiais para acompanhar seus melhores momentos. Conheça os sabores da casa e encontre a sua combinação favorita.
+                                </p>
+                                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                                    <a href="#secao-bebidas" class="botao-primario min-w-[175px] text-decoration-none">
+                                        Conhecer bebidas
+                                    </a>
+                                    <a href="#secao-localizacao" class="botao-secundario min-w-[175px] text-decoration-none">
+                                        Nos encontre
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="carousel-caption hero-caption-bs">
+                                <span class="hero-legenda-slide">BANNER 02 - CAFÉS E BEBIDAS</span>
+                                <span class="hero-contador-slide">02 / 03</span>
+                            </div>
+                        </div>
+
+                        <!-- Slide 03 -->
+                        <div class="carousel-item" data-fundo="var(--pistache-light)" data-legenda="BANNER 03 - ENCOMENDAS ESPECIAIS" data-contador="03 / 03">
+                            <div class="max-w-2xl mx-auto text-center px-2 sm:px-10">
+                                <p class="hero-subtitulo-topo text-[11px] sm:text-xs font-extrabold uppercase tracking-[0.18em] mb-4">
+                                    SUA CELEBRAÇÃO MERECE ESSE CARINHO
+                                </p>
+                                <h2 class="hero-titulo text-4xl sm:text-5xl md:text-6xl font-extrabold leading-tight">
+                                    Sua ocasião,
+                                    <span class="hero-destaque block fonte-cursiva font-normal mt-1">nosso toque artesanal</span>
+                                </h2>
+                                <p class="hero-descricao mt-6 text-sm sm:text-base leading-relaxed max-w-xl mx-auto">
+                                    Tortas e doces especiais para a sua ocasião. Escolha seu sabor favorito, personalize os detalhes e faça sua encomenda com no mínimo 48 horas de antecedência.
+                                </p>
+                                <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+                                    <a href="#secao-encomendas" class="botao-primario min-w-[175px] text-decoration-none">
+                                        Fazer encomenda
+                                    </a>
+                                    <a href="#secao-tortas" class="botao-secundario min-w-[175px] text-decoration-none">
+                                        Ver nossas tortas
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div class="carousel-caption hero-caption-bs">
+                                <span class="hero-legenda-slide">BANNER 03 - ENCOMENDAS ESPECIAIS</span>
+                                <span class="hero-contador-slide">03 / 03</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Controles Anterior / Próximo Bootstrap -->
+                    <button class="carousel-control-prev hero-seta-bs" type="button" data-bs-target="#carrossel-hero-bootstrap" data-bs-slide="prev" aria-label="Banner anterior">
+                        <span aria-hidden="true">‹</span>
+                    </button>
+                    <button class="carousel-control-next hero-seta-bs" type="button" data-bs-target="#carrossel-hero-bootstrap" data-bs-slide="next" aria-label="Próximo banner">
+                        <span aria-hidden="true">›</span>
+                    </button>
+
+                </div>
+            </div>
+
+            <!-- Faixa de Métricas -->
+            <div class="secao-creme-escuro border-t border-caramelo/25">
+                <div class="max-w-5xl mx-auto px-4 py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-caramelo m-0">15+</p>
+                        <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Anos de sabor</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-caramelo m-0">40+</p>
+                        <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Sabores únicos</p>
+                    </div>
+                    <div>
+                        <p class="text-2xl sm:text-3xl font-extrabold text-caramelo m-0">98%</p>
+                        <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Clientes satisfeitos</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 2: NOSSA HISTÓRIA (FUNDO BRANCO)
+        ====================================================== -->
+        <section id="secao-sobre" class="secao-branco py-16 md:py-24 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                    <!-- Imagem da Frente da Cafeteria -->
+                    <figure class="lg:col-span-5 bg-creme-dark rounded-2xl aspect-square flex flex-col items-center justify-center p-6 text-center overflow-hidden relative shadow-sm border border-caramelo/30 m-0">
+                        <img src="img/institucional/frente-cafeteria.jpg" alt="Frente da cafeteria Casa Tortmann" class="w-full h-full object-cover rounded-xl hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                        <figcaption class="text-chocolate-light">
+                            <span class="block text-[11px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                            <span class="text-sm">Frente da cafeteria Casa Tortmann</span>
+                        </figcaption>
+                    </figure>
+
+                    <!-- Texto Institucional -->
+                    <div class="lg:col-span-7">
+                        <span class="selo-categoria bg-creme-dark text-caramelo-dark">NOSSA HISTÓRIA</span>
+
+                        <h2 class="mt-4 text-3xl sm:text-4xl font-extrabold text-chocolate leading-snug">
+                            Uma história feita de
+                            <span class="block fonte-cursiva font-normal text-caramelo mt-1">amor e farinha</span>
+                        </h2>
+
+                        <div class="mt-6 space-y-4 text-sm sm:text-base text-chocolate-light leading-relaxed">
+                            <p>
+                                Fundada em 2010 por Arthur Tortmann, a Casa Tortmann nasceu de um sonho simples: levar a felicidade à mesa das pessoas através de receitas artesanais transmitidas de geração em geração.
+                            </p>
+                            <p>
+                                Cada torta é preparada no mesmo dia, com frutas frescas e ingredientes cuidadosamente selecionados. Não usamos conservantes — apenas técnica, tempo e muito amor.
+                            </p>
+                            <p>
+                                Nossa cafeteria acolhedora é o lugar perfeito para uma pausa no dia, um encontro especial ou simplesmente um momento só seu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Linha do Tempo em Tabela -->
+                <aside aria-label="Linha do tempo da Casa Tortmann" class="mt-14">
+                    <h3 class="text-lg sm:text-xl font-extrabold text-chocolate mb-5">
+                        De um pequeno forno a milhares de momentos doces.
+                    </h3>
+
+                    <div class="overflow-x-auto rounded-xl border border-creme-dark shadow-sm">
+                        <table class="tabela-historia w-full text-left border-collapse text-sm m-0">
+                            <thead>
+                                <tr class="bg-chocolate text-branco font-extrabold">
+                                    <th class="py-3.5 px-5 w-28">Ano</th>
+                                    <th class="py-3.5 px-5 w-60">Marco</th>
+                                    <th class="py-3.5 px-5">Descrição</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-creme-dark text-chocolate-light">
+                                <tr class="bg-branco">
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">2010</td>
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">O começo</td>
+                                    <td class="py-3.5 px-5">Nasce a Casa Tortmann, com receitas de família e um pequeno forno.</td>
+                                </tr>
+                                <tr class="bg-creme">
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">2014</td>
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">Primeira loja</td>
+                                    <td class="py-3.5 px-5">Inauguramos nosso espaço acolhedor no coração da cidade.</td>
+                                </tr>
+                                <tr class="bg-branco">
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">2018</td>
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">Novos sabores</td>
+                                    <td class="py-3.5 px-5">Ampliamos o cardápio com bebidas autorais e salgados artesanais.</td>
+                                </tr>
+                                <tr class="bg-creme">
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">2022</td>
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">Prêmio Confeitaria do Ano</td>
+                                    <td class="py-3.5 px-5">Reconhecidos pela qualidade e carinho em cada receita.</td>
+                                </tr>
+                                <tr class="bg-branco">
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">2026</td>
+                                    <td class="py-3.5 px-5 font-bold text-caramelo-dark">Nossa história continua</td>
+                                    <td class="py-3.5 px-5">Mais de 50 mil clientes adoçando seus momentos conosco.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 3: NOSSAS TORTAS (FUNDO CREME DARK)
+        ====================================================== -->
+        <section id="secao-tortas" class="secao-creme-escuro py-16 md:py-24 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-xl mx-auto">
+                    <span class="selo-categoria bg-rosa text-chocolate">TORTAS</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl sm:text-5xl text-chocolate">
+                        Nossas Tortas
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-chocolate-light">
+                        Receitas artesanais de dar água na boca
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Torta 1 -->
+                    <article class="cartao-item bg-branco rounded-2xl p-4 shadow-sm border border-caramelo/25 flex flex-col justify-between">
+                        <div>
+                            <figure class="bg-rosa rounded-xl h-44 flex flex-col items-center justify-center p-4 text-center overflow-hidden m-0">
+                                <img src="img/tortas/torta-oreo.jpg" alt="Torta de Óreo" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                                <figcaption class="text-chocolate-light">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                                    <span class="text-xs">Torta de Óreo</span>
+                                </figcaption>
+                            </figure>
+                            <h3 class="mt-5 text-lg font-extrabold text-chocolate">Torta de Óreo</h3>
+                            <p class="mt-2 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                Creme suave de baunilha com pedaços de Oreo sobre uma base de chocolate artesanal, finalizada com a crocância inconfundível do clássico biscoito.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg font-extrabold text-caramelo-dark m-0">R$ 21,00</p>
+                    </article>
+
+                    <!-- Torta 2 -->
+                    <article class="cartao-item bg-branco rounded-2xl p-4 shadow-sm border border-caramelo/25 flex flex-col justify-between">
+                        <div>
+                            <figure class="bg-creme-dark rounded-xl h-44 flex flex-col items-center justify-center p-4 text-center overflow-hidden m-0">
+                                <img src="img/tortas/torta-brigadeiro.jpg" alt="Torta de Brigadeiro" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                                <figcaption class="text-chocolate-light">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                                    <span class="text-xs">Torta de Brigadeiro</span>
+                                </figcaption>
+                            </figure>
+                            <h3 class="mt-5 text-lg font-extrabold text-chocolate">Torta de Brigadeiro</h3>
+                            <p class="mt-2 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                Recheio cremoso de brigadeiro gourmet com cobertura de chocolate e granulado, perfeita para os apaixonados por chocolate.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg font-extrabold text-caramelo-dark m-0">R$ 21,00</p>
+                    </article>
+
+                    <!-- Torta 3 -->
+                    <article class="cartao-item bg-branco rounded-2xl p-4 shadow-sm border border-caramelo/25 flex flex-col justify-between">
+                        <div>
+                            <figure class="bg-pistache-light rounded-xl h-44 flex flex-col items-center justify-center p-4 text-center overflow-hidden m-0">
+                                <img src="img/tortas/torta-ninho-nutella.jpg" alt="Torta de Ninho com Nutella" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                                <figcaption class="text-chocolate-light">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                                    <span class="text-xs">Torta de Ninho com Nutella</span>
+                                </figcaption>
+                            </figure>
+                            <h3 class="mt-5 text-lg font-extrabold text-chocolate">Torta de Ninho com Nutella</h3>
+                            <p class="mt-2 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                Camadas de creme de Leite Ninho e Nutella sobre uma base crocante, criando o equilíbrio perfeito entre suavidade e intensidade.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg font-extrabold text-caramelo-dark m-0">R$ 21,00</p>
+                    </article>
+
+                    <!-- Torta 4 -->
+                    <article class="cartao-item bg-branco rounded-2xl p-4 shadow-sm border border-caramelo/25 flex flex-col justify-between">
+                        <div>
+                            <figure class="bg-rosa rounded-xl h-44 flex flex-col items-center justify-center p-4 text-center overflow-hidden m-0">
+                                <img src="img/tortas/torta-limao.jpg" alt="Torta de Limão" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                                <figcaption class="text-chocolate-light">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                                    <span class="text-xs">Torta de Limão</span>
+                                </figcaption>
+                            </figure>
+                            <h3 class="mt-5 text-lg font-extrabold text-chocolate">Torta de Limão</h3>
+                            <p class="mt-2 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                Creme de limão suave e refrescante sobre uma base crocante, finalizado com um delicado toque cítrico.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg font-extrabold text-caramelo-dark m-0">R$ 21,00</p>
+                    </article>
+
+                    <!-- Torta 5 -->
+                    <article class="cartao-item bg-branco rounded-2xl p-4 shadow-sm border border-caramelo/25 flex flex-col justify-between">
+                        <div>
+                            <figure class="bg-creme-dark rounded-xl h-44 flex flex-col items-center justify-center p-4 text-center overflow-hidden m-0">
+                                <img src="img/tortas/torta-maca.jpg" alt="Torta de Maçã" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                                <figcaption class="text-chocolate-light">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                                    <span class="text-xs">Torta de Maçã</span>
+                                </figcaption>
+                            </figure>
+                            <h3 class="mt-5 text-lg font-extrabold text-chocolate">Torta de Maçã</h3>
+                            <p class="mt-2 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                Massa amanteigada e recheio generoso de maçãs caramelizadas com canela, assadas no tradicional estilo americano.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg font-extrabold text-caramelo-dark m-0">R$ 21,00</p>
+                    </article>
+
+                    <!-- Torta 6 -->
+                    <article class="cartao-item bg-branco rounded-2xl p-4 shadow-sm border border-caramelo/25 flex flex-col justify-between">
+                        <div>
+                            <figure class="bg-pistache-light rounded-xl h-44 flex flex-col items-center justify-center p-4 text-center overflow-hidden m-0">
+                                <img src="img/tortas/torta-frutas-vermelhas.jpg" alt="Torta de Frutas Vermelhas" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                                <figcaption class="text-chocolate-light">
+                                    <span class="block text-[10px] font-extrabold uppercase tracking-widest mb-1">IMAGEM</span>
+                                    <span class="text-xs">Torta de Frutas Vermelhas</span>
+                                </figcaption>
+                            </figure>
+                            <h3 class="mt-5 text-lg font-extrabold text-chocolate">Torta de Frutas Vermelhas</h3>
+                            <p class="mt-2 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                Uma combinação irresistível de morangos, framboesas, amoras e mirtilos sobre um recheio cremoso e levemente adocicado.
+                            </p>
+                        </div>
+                        <p class="mt-6 text-lg font-extrabold text-caramelo-dark m-0">R$ 21,00</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 4: NOSSAS BEBIDAS (FUNDO CHOCOLATE)
+        ====================================================== -->
+        <section id="secao-bebidas" class="secao-chocolate py-16 md:py-20 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-xl mx-auto">
+                    <span class="selo-categoria bg-chocolate-mid text-branco">BEBIDAS</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl sm:text-5xl text-branco">
+                        Nossas Bebidas
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-creme-dark">
+                        Para cada humor, a bebida perfeita
+                    </p>
+                </div>
+
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <button type="button" data-abrir-modal="modal-gelados" class="cartao-item flex items-center justify-between bg-branco/5 hover:bg-branco/10 border border-chocolate-mid text-caramelo font-extrabold text-base tracking-wide px-7 py-6 rounded-full text-left cursor-pointer">
+                        <span>GELADOS</span>
+                        <span class="text-xl">›</span>
+                    </button>
+
+                    <button type="button" data-abrir-modal="modal-quentes" class="cartao-item flex items-center justify-between bg-branco/5 hover:bg-branco/10 border border-chocolate-mid text-caramelo font-extrabold text-base tracking-wide px-7 py-6 rounded-full text-left cursor-pointer">
+                        <span>QUENTES</span>
+                        <span class="text-xl">›</span>
+                    </button>
+
+                    <button type="button" data-abrir-modal="modal-especiais" class="cartao-item flex items-center justify-between bg-branco/5 hover:bg-branco/10 border border-chocolate-mid text-caramelo font-extrabold text-base tracking-wide px-7 py-6 rounded-full text-left cursor-pointer">
+                        <span>ESPECIAIS</span>
+                        <span class="text-xl">›</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 5: SALGADOS DO DIA (FUNDO BRANCO)
+        ====================================================== -->
+        <section id="secao-salgados" class="secao-branco py-16 md:py-24 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-xl mx-auto">
+                    <span class="selo-categoria bg-creme-dark text-caramelo-dark">SALGADOS</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl sm:text-5xl text-chocolate">
+                        Salgados do Dia
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-chocolate-mid">
+                        Freshly baked &bull; Feitos diariamente
+                    </p>
+                </div>
+
+                <div class="mt-8 text-center">
+                    <button type="button" data-abrir-modal="modal-salgados" class="inline-flex items-center justify-center bg-branco border border-caramelo text-caramelo-dark hover:bg-creme text-xs sm:text-sm font-extrabold uppercase tracking-wider px-8 py-3.5 rounded-full transition-colors cursor-pointer">
+                        VER TODOS OS SALGADOS
+                    </button>
+                </div>
+
+                <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+                    <article class="cartao-item bg-creme border border-caramelo rounded-2xl px-6 py-5 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-chocolate m-0">Coxinha de Frango</h3>
+                            <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Massa crocante recheada com frango desfiado e temperos da casa.</p>
+                        </div>
+                        <span class="text-base font-extrabold text-caramelo-dark whitespace-nowrap">R$ 8,50</span>
+                    </article>
+
+                    <article class="cartao-item bg-creme border border-caramelo rounded-2xl px-6 py-5 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-chocolate m-0">Pão de Queijo</h3>
+                            <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Tradicional pão de queijo mineiro, quentinho e macio por dentro.</p>
+                        </div>
+                        <span class="text-base font-extrabold text-caramelo-dark whitespace-nowrap">R$ 5,00</span>
+                    </article>
+
+                    <article class="cartao-item bg-creme border border-caramelo rounded-2xl px-6 py-5 flex items-center justify-between gap-4">
+                        <div>
+                            <div class="flex flex-wrap items-center gap-2.5">
+                                <h3 class="text-base font-extrabold text-chocolate m-0">Esfiha Vegana de Legumes</h3>
+                                <span class="bg-pistache-light text-pistache-dark text-[11px] font-extrabold px-3 py-0.5 rounded-full">Vegano</span>
+                            </div>
+                            <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Massa leve recheada com mix de legumes refogados e especiarias.</p>
+                        </div>
+                        <span class="text-base font-extrabold text-caramelo-dark whitespace-nowrap">R$ 9,00</span>
+                    </article>
+
+                    <article class="cartao-item bg-creme border border-caramelo rounded-2xl px-6 py-5 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-chocolate m-0">Empada de Palmito</h3>
+                            <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Massa amanteigada com recheio cremoso de palmito.</p>
+                        </div>
+                        <span class="text-base font-extrabold text-caramelo-dark whitespace-nowrap">R$ 7,50</span>
+                    </article>
+
+                    <article class="cartao-item bg-creme border border-caramelo rounded-2xl px-6 py-5 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-chocolate m-0">Kibe Frito</h3>
+                            <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Trigo para kibe com carne moída temperada com hortelã.</p>
+                        </div>
+                        <span class="text-base font-extrabold text-caramelo-dark whitespace-nowrap">R$ 8,00</span>
+                    </article>
+
+                    <article class="cartao-item bg-creme border border-caramelo rounded-2xl px-6 py-5 flex items-center justify-between gap-4">
+                        <div>
+                            <h3 class="text-base font-extrabold text-chocolate m-0">Enroladinho de Salsicha</h3>
+                            <p class="text-xs sm:text-sm text-chocolate-light mt-1 mb-0">Massa folhada dourada envolvendo salsicha suculenta.</p>
+                        </div>
+                        <span class="text-base font-extrabold text-caramelo-dark whitespace-nowrap">R$ 6,50</span>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 6: DEPOIMENTOS (FUNDO CREME DARK)
+        ====================================================== -->
+        <section id="secao-depoimentos" class="secao-creme-escuro py-16 md:py-24 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-2xl mx-auto">
+                    <span class="selo-categoria bg-rosa text-chocolate">DEPOIMENTOS</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl sm:text-5xl text-chocolate">
+                        O que dizem nossos clientes
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-chocolate-light">
+                        Cada xícara guarda uma história. Conheça quem já se apaixonou pelo aroma, sabor e carinho da nossa casa.
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <article class="cartao-item bg-branco border border-caramelo/30 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="block text-4xl font-extrabold text-caramelo leading-none" aria-hidden="true">“</span>
+                            <p class="mt-3 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                “As tortas são simplesmente perfeitas! Massa amanteigada, recheio generoso e aquele toque caseiro que faz toda a diferença. Volto sempre!”
+                            </p>
+                        </div>
+                        <div class="mt-8 flex items-center justify-between pt-4 border-t border-creme-dark">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-chocolate m-0">Mariana Souza</h3>
+                            <span class="text-xs tracking-widest text-caramelo" aria-label="5 de 5 estrelas">★★★★★</span>
+                        </div>
+                    </article>
+
+                    <article class="cartao-item bg-branco border border-caramelo/30 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="block text-4xl font-extrabold text-caramelo leading-none" aria-hidden="true">“</span>
+                            <p class="mt-3 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                “Os salgados são fora de série! O pão de queijo é o melhor que já experimentei e o café combina perfeitamente.”
+                            </p>
+                        </div>
+                        <div class="mt-8 flex items-center justify-between pt-4 border-t border-creme-dark">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-chocolate m-0">Rafael Oliveira</h3>
+                            <span class="text-xs tracking-widest text-caramelo" aria-label="5 de 5 estrelas">★★★★★</span>
+                        </div>
+                    </article>
+
+                    <article class="cartao-item bg-branco border border-caramelo/30 rounded-2xl p-6 flex flex-col justify-between">
+                        <div>
+                            <span class="block text-4xl font-extrabold text-caramelo leading-none" aria-hidden="true">“</span>
+                            <p class="mt-3 text-xs sm:text-sm text-chocolate-light leading-relaxed">
+                                “O bolo de limão virou meu favorito. Ambiente aconchegante, atendimento excelente e produtos deliciosos.”
+                            </p>
+                        </div>
+                        <div class="mt-8 flex items-center justify-between pt-4 border-t border-creme-dark">
+                            <h3 class="text-xs sm:text-sm font-extrabold text-chocolate m-0">Camila Ferreira</h3>
+                            <span class="text-xs tracking-widest text-caramelo" aria-label="4 de 5 estrelas">★★★★☆</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 7: LOCALIZAÇÃO E HORÁRIOS (FUNDO CHOCOLATE)
+        ====================================================== -->
+        <section id="secao-localizacao" class="secao-chocolate text-creme py-16 md:py-24 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto">
+                <div class="text-center max-w-xl mx-auto">
+                    <span class="selo-categoria bg-chocolate-mid text-branco">ONDE ESTAMOS</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl sm:text-5xl text-branco">
+                        Nos Encontre
+                    </h2>
+                    <p class="mt-3 text-sm sm:text-base text-creme-dark">
+                        Venha nos visitar — adoramos receber você
+                    </p>
+                </div>
+
+                <div class="mt-12 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                    <!-- Informações -->
+                    <div class="lg:col-span-5 space-y-6 text-sm">
+                        <div>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-caramelo">Endereço</h3>
+                            <p class="mt-1.5 mb-0 text-branco font-semibold">Av. da Azenha, 1515 - Azenha</p>
+                            <p class="text-creme-dark mb-0">Porto Alegre - RS, 90160-006</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-caramelo">Horário de Funcionamento</h3>
+                            <p class="mt-1.5 mb-0 text-branco font-semibold">Segunda a Sexta: 08h – 20h</p>
+                            <p class="text-creme-dark mb-0">Sábado: 08h – 18h &bull; Domingo: 09h – 14h</p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-caramelo">Telefone e WhatsApp</h3>
+                            <p class="mt-1.5 mb-0 text-branco font-semibold">
+                                (51) 3211-4567 &bull;
+                                <a href="https://wa.me/5551998712345" target="_blank" rel="noopener noreferrer" class="underline decoration-caramelo text-branco hover:text-caramelo transition-colors">
+                                    (51) 99871-2345 (WhatsApp)
+                                </a>
+                            </p>
+                        </div>
+
+                        <div>
+                            <h3 class="text-xs font-extrabold uppercase tracking-wider text-caramelo">E-mail</h3>
+                            <p class="mt-1.5 mb-0">
+                                <a href="mailto:contato@casatortmann.com.br" class="text-branco font-semibold hover:text-caramelo transition-colors text-decoration-none">
+                                    contato@casatortmann.com.br
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Mapa de Localização -->
+                    <div class="lg:col-span-7 bg-creme-dark rounded-2xl overflow-hidden h-72 sm:h-80 shadow-md relative border border-caramelo/40">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3453.291621277999!2d-51.218154823436016!3d-30.05717433186877!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x951978674908865f%3A0x6a85bd77975ab5b8!2sDeli%20Vida%20-%20Desde%202011%20proporcionando%20deliciosas%20combina%C3%A7%C3%B5es%20sem%20gl%C3%BAten!5e0!3m2!1spt-BR!2sbr!4v1782502988794!5m2!1spt-BR!2sbr"
+                            title="Mapa de localização Av. da Azenha, 1515 - Porto Alegre"
+                            class="w-full h-full border-0"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="strict-origin-when-cross-origin">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =====================================================
+             SEÇÃO 8: FAZER ENCOMENDA & CONTATO (FUNDO CREME)
+        ====================================================== -->
+        <section id="secao-encomendas" class="secao-creme py-16 md:py-24 px-4 sm:px-6 lg:px-10">
+            <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12">
+
+                <!-- Coluna Esquerda: Formulário de Encomenda -->
+                <div>
+                    <span class="selo-categoria bg-creme-dark text-caramelo-dark">ENCOMENDAS</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl text-chocolate">
+                        Fazer Encomenda
+                    </h2>
+                    <p class="mt-2 text-sm text-chocolate-light">
+                        Tortas e doces especiais para a sua ocasião
+                    </p>
+
+                    <div class="mt-7 bg-branco rounded-2xl p-6 sm:p-8 shadow-sm border border-caramelo/30">
+                        <form id="form-encomenda" action="#" method="post" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="enc-nome" class="block text-xs font-extrabold text-chocolate mb-1.5">Nome completo *</label>
+                                    <input type="text" id="enc-nome" name="nome" placeholder="Seu nome" required class="campo-entrada">
+                                </div>
+
+                                <div>
+                                    <label for="enc-tel" class="block text-xs font-extrabold text-chocolate mb-1.5">WhatsApp *</label>
+                                    <input type="tel" id="enc-tel" name="whatsapp" placeholder="(51) 99999-9999" required class="campo-entrada">
+                                </div>
+
+                                <div>
+                                    <label for="enc-produto" class="block text-xs font-extrabold text-chocolate mb-1.5">Produto *</label>
+                                    <select id="enc-produto" name="produto" required class="campo-entrada">
+                                        <option value="" disabled selected>Selecione uma torta</option>
+                                        <option value="Torta de Óreo">Torta de Óreo</option>
+                                        <option value="Torta de Brigadeiro">Torta de Brigadeiro</option>
+                                        <option value="Torta de Ninho com Nutella">Torta de Ninho com Nutella</option>
+                                        <option value="Torta de Limão">Torta de Limão</option>
+                                        <option value="Torta de Maçã">Torta de Maçã</option>
+                                        <option value="Torta de Frutas Vermelhas">Torta de Frutas Vermelhas</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="enc-tamanho" class="block text-xs font-extrabold text-chocolate mb-1.5">Tamanho *</label>
+                                    <select id="enc-tamanho" name="tamanho" required class="campo-entrada">
+                                        <option value="" disabled selected>Selecione o tamanho</option>
+                                        <option value="20 Fatias">20 Fatias</option>
+                                        <option value="40 Fatias">40 Fatias</option>
+                                        <option value="60 Fatias">60 Fatias</option>
+                                        <option value="80 Fatias">80 Fatias</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="enc-data" class="block text-xs font-extrabold text-chocolate mb-1.5">Data de retirada *</label>
+                                    <input type="date" id="enc-data" name="data" required class="campo-entrada">
+                                </div>
+
+                                <div>
+                                    <label for="enc-hora" class="block text-xs font-extrabold text-chocolate mb-1.5">Horário preferido</label>
+                                    <input type="time" id="enc-hora" name="hora" class="campo-entrada">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="enc-obs" class="block text-xs font-extrabold text-chocolate mb-1.5">Observações e personalizações</label>
+                                <textarea id="enc-obs" name="observacoes" rows="3" placeholder="Conte os detalhes da sua ocasião..." class="campo-entrada"></textarea>
+                            </div>
+
+                            <hr class="border-creme-dark">
+
+                            <fieldset class="border-0 p-0 m-0">
+                                <legend class="text-xs font-extrabold text-chocolate mb-2">Forma de pagamento preferida</legend>
+                                <div class="flex flex-wrap gap-4 text-xs text-chocolate-light">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="pagamento" value="Pix" class="accent-caramelo"> Pix
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="pagamento" value="Cartão Débito" class="accent-caramelo"> Cartão Débito
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="pagamento" value="Cartão Crédito" class="accent-caramelo"> Cartão Crédito
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="pagamento" value="Dinheiro" class="accent-caramelo"> Dinheiro
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <label class="flex items-start gap-2.5 text-xs text-chocolate-light cursor-pointer">
+                                <input type="checkbox" id="enc-ciente" name="ciente" required class="mt-0.5 rounded accent-caramelo">
+                                <span>Estou ciente que encomendas precisam de mínimo 48 horas de antecedência</span>
+                            </label>
+
+                            <button type="submit" class="botao-primario w-full py-3.5 border-0 cursor-pointer">
+                                Confirmar Encomenda
+                            </button>
+
+                            <p id="retorno-encomenda" class="hidden text-xs font-bold text-chocolate bg-pistache-light px-4 py-2.5 rounded-lg" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Formulário de Contato -->
+                <div id="secao-contato">
+                    <span class="selo-categoria bg-creme-dark text-caramelo-dark">CONTATO</span>
+                    <h2 class="mt-4 fonte-cursiva text-4xl text-chocolate">
+                        Entre em Contato
+                    </h2>
+                    <p class="mt-2 text-sm text-chocolate-light">
+                        Dúvidas, elogios ou sugestões — fale com a gente
+                    </p>
+
+                    <div class="mt-7 bg-branco rounded-2xl p-6 sm:p-8 shadow-sm border border-caramelo/30">
+                        <form id="form-contato" action="#" method="post" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="cont-nome" class="block text-xs font-extrabold text-chocolate mb-1.5">Nome completo *</label>
+                                    <input type="text" id="cont-nome" name="nome" placeholder="Seu nome" required class="campo-entrada">
+                                </div>
+
+                                <div>
+                                    <label for="cont-email" class="block text-xs font-extrabold text-chocolate mb-1.5">E-mail *</label>
+                                    <input type="email" id="cont-email" name="email" placeholder="voce@email.com" required class="campo-entrada">
+                                </div>
+
+                                <div>
+                                    <label for="cont-tel" class="block text-xs font-extrabold text-chocolate mb-1.5">Telefone</label>
+                                    <input type="tel" id="cont-tel" name="telefone" placeholder="(51) 99999-9999" class="campo-entrada">
+                                </div>
+
+                                <div>
+                                    <label for="cont-assunto" class="block text-xs font-extrabold text-chocolate mb-1.5">Assunto *</label>
+                                    <select id="cont-assunto" name="assunto" required class="campo-entrada">
+                                        <option value="" disabled selected>Selecione o assunto</option>
+                                        <option value="Informações Adicionais">Informações Adicionais</option>
+                                        <option value="Elogio">Elogio</option>
+                                        <option value="Sugestão">Sugestão</option>
+                                        <option value="Eventos Corporativos">Eventos Corporativos</option>
+                                        <option value="Workshop de Confeitaria">Workshop de Confeitaria</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label for="cont-msg" class="block text-xs font-extrabold text-chocolate mb-1.5">Mensagem *</label>
+                                <textarea id="cont-msg" name="mensagem" rows="4" placeholder="Como podemos ajudar?" required class="campo-entrada"></textarea>
+                            </div>
+
+                            <hr class="border-creme-dark">
+
+                            <fieldset class="border-0 p-0 m-0">
+                                <legend class="text-xs font-extrabold text-chocolate mb-2">Como nos conheceu?</legend>
+                                <div class="flex flex-wrap gap-x-4 gap-y-2 text-xs text-chocolate-light">
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="conheceu" value="Instagram" class="accent-caramelo"> Instagram
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="conheceu" value="Indicação" class="accent-caramelo"> Indicação
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="conheceu" value="Google" class="accent-caramelo"> Google
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="conheceu" value="Passando na rua" class="accent-caramelo"> Passando na rua
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                                        <input type="radio" name="conheceu" value="Outro" class="accent-caramelo"> Outro
+                                    </label>
+                                </div>
+                            </fieldset>
+
+                            <label class="flex items-start gap-2.5 text-xs text-chocolate-light cursor-pointer">
+                                <input type="checkbox" id="cont-novidades" name="novidades" class="mt-0.5 rounded accent-caramelo">
+                                <span>Quero receber novidades, promoções e receitas por e-mail</span>
+                            </label>
+
+                            <button type="submit" class="botao-primario w-full py-3.5 border-0 cursor-pointer">
+                                Enviar Mensagem
+                            </button>
+
+                            <p id="retorno-contato" class="hidden text-xs font-bold text-chocolate bg-pistache-light px-4 py-2.5 rounded-lg" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- =====================================================
+         JANELAS MODAIS DO CARDÁPIO (BEBIDAS E SALGADOS)
+    ====================================================== -->
+    <!-- Modal: Bebidas Geladas -->
+    <div id="modal-gelados" class="janela-modal fixed inset-0 z-50 hidden items-center justify-center bg-chocolate/60 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-gelados">
+        <div class="janela-modal-caixa bg-creme rounded-3xl max-w-4xl w-full p-6 sm:p-10 relative shadow-2xl my-8">
+            <button type="button" data-fechar-modal aria-label="Fechar janela" class="janela-modal-fechar border-0 cursor-pointer">
+                ×
+            </button>
+
+            <span class="selo-categoria bg-rosa text-chocolate">BEBIDAS GELADAS</span>
+            <h3 id="titulo-modal-gelados" class="mt-3 fonte-cursiva text-3xl sm:text-4xl text-chocolate">
+                Refrescantes e deliciosas
+            </h3>
+            <p class="mt-2 text-xs sm:text-sm text-chocolate-light">
+                Perfeitas para deixar seu dia mais leve.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-creme-dark rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/cafe-gelado.jpg" alt="Café Gelado" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Café Gelado</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Café Gelado</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Café cremoso, leite gelado e muito sabor para refrescar sua tarde.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 12,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-rosa rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/milkshake.jpg" alt="Milkshake" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Milkshake</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Milkshake</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Milkshake cremoso de chocolate, servido bem gelado e irresistível.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 16,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-pistache-light rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/suco-natural.jpg" alt="Suco Natural" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Suco Natural</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Suco Natural</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Suco feito com frutas frescas e preparado na hora para você.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 10,00</strong>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Bebidas Quentes -->
+    <div id="modal-quentes" class="janela-modal fixed inset-0 z-50 hidden items-center justify-center bg-chocolate/60 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-quentes">
+        <div class="janela-modal-caixa bg-creme rounded-3xl max-w-4xl w-full p-6 sm:p-10 relative shadow-2xl my-8">
+            <button type="button" data-fechar-modal aria-label="Fechar janela" class="janela-modal-fechar border-0 cursor-pointer">
+                ×
+            </button>
+
+            <span class="selo-categoria bg-rosa text-chocolate">BEBIDAS QUENTES</span>
+            <h3 id="titulo-modal-quentes" class="mt-3 fonte-cursiva text-3xl sm:text-4xl text-chocolate">
+                Calor em cada gole
+            </h3>
+            <p class="mt-2 text-xs sm:text-sm text-chocolate-light">
+                Bebidas para acompanhar seus melhores momentos.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-creme-dark rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/cafe-expresso.jpg" alt="Café Expresso" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Café Expresso</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Café Expresso</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Café intenso, aromático e preparado na hora.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 7,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-rosa rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/cappuccino.jpg" alt="Cappuccino" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Cappuccino</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Cappuccino</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Café, leite cremoso e canela para um sabor especial.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 11,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-pistache-light rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/chocolate-quente.jpg" alt="Chocolate Quente" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Chocolate Quente</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Chocolate Quente</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Chocolate cremoso e quentinho.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 13,00</strong>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Bebidas Especiais -->
+    <div id="modal-especiais" class="janela-modal fixed inset-0 z-50 hidden items-center justify-center bg-chocolate/60 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-especiais">
+        <div class="janela-modal-caixa bg-creme rounded-3xl max-w-4xl w-full p-6 sm:p-10 relative shadow-2xl my-8">
+            <button type="button" data-fechar-modal aria-label="Fechar janela" class="janela-modal-fechar border-0 cursor-pointer">
+                ×
+            </button>
+
+            <span class="selo-categoria bg-rosa text-chocolate">BEBIDAS ESPECIAIS</span>
+            <h3 id="titulo-modal-especiais" class="mt-3 fonte-cursiva text-3xl sm:text-4xl text-chocolate">
+                Sabores da casa
+            </h3>
+            <p class="mt-2 text-xs sm:text-sm text-chocolate-light">
+                Receitas preparadas com carinho para você.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-creme-dark rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/mocha-especial.jpg" alt="Mocha Especial" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Mocha Especial</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Mocha Especial</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Café, chocolate e leite cremoso em uma combinação deliciosa.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 15,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-rosa rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/latte-caramelo.jpg" alt="Latte Caramelo" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Latte Caramelo</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Latte Caramelo</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Leite vaporizado, café e uma cobertura suave de caramelo.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 14,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-pistache-light rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/bebidas/frappe-casa.jpg" alt="Frappé da Casa" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Frappé da Casa</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Frappé da Casa</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Bebida gelada cremosa com café, chocolate e chantilly.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 17,00</strong>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal: Todos os Salgados -->
+    <div id="modal-salgados" class="janela-modal fixed inset-0 z-50 hidden items-center justify-center bg-chocolate/60 p-4 overflow-y-auto" role="dialog" aria-modal="true" aria-labelledby="titulo-modal-salgados">
+        <div class="janela-modal-caixa bg-creme rounded-3xl max-w-4xl w-full p-6 sm:p-10 relative shadow-2xl my-8 max-h-[90vh] overflow-y-auto">
+            <button type="button" data-fechar-modal aria-label="Fechar janela" class="janela-modal-fechar border-0 cursor-pointer">
+                ×
+            </button>
+
+            <span class="selo-categoria bg-creme-dark text-caramelo-dark">SALGADOS</span>
+            <h3 id="titulo-modal-salgados" class="mt-3 fonte-cursiva text-3xl sm:text-4xl text-chocolate">
+                Salgados do Dia
+            </h3>
+            <p class="mt-2 text-xs sm:text-sm text-chocolate-light">
+                Feitos diariamente com muito sabor e carinho.
+            </p>
+
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-creme-dark rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/salgados/coxinha-frango.jpg" alt="Coxinha de Frango" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Coxinha de Frango</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Coxinha de Frango</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Massa crocante recheada com frango desfiado e temperos da casa.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 8,50</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-rosa rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/salgados/pao-de-queijo.jpg" alt="Pão de Queijo" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Pão de Queijo</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Pão de Queijo</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Tradicional pão de queijo mineiro, quentinho e macio por dentro.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 5,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-pistache-light rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/salgados/esfiha-vegana.jpg" alt="Esfiha Vegana" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Esfiha Vegana</span>
+                            </figcaption>
+                        </figure>
+                        <div class="mt-4 flex items-center justify-between gap-2">
+                            <h4 class="text-base font-extrabold text-chocolate m-0">Esfiha Vegana</h4>
+                            <span class="bg-pistache-light text-pistache-dark text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">Vegano</span>
+                        </div>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Massa leve recheada com mix de legumes refogados e especiarias.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 9,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-creme-dark rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/salgados/empada-palmito.jpg" alt="Empada de Palmito" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Empada de Palmito</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Empada de Palmito</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Massa amanteigada com recheio cremoso de palmito.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 7,50</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-rosa rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/salgados/kibe-frito.jpg" alt="Kibe Frito" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Kibe Frito</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Kibe Frito</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Trigo para kibe com carne moída temperada com hortelã.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 8,00</strong>
+                    </div>
+                </article>
+
+                <article class="bg-branco rounded-2xl p-4 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <figure class="bg-pistache-light rounded-xl h-36 flex flex-col items-center justify-center p-3 text-center overflow-hidden m-0">
+                            <img src="img/salgados/enroladinho-salsicha.jpg" alt="Enroladinho de Salsicha" class="w-full h-full object-cover rounded-lg hidden" onload="this.classList.remove('hidden'); this.nextElementSibling.classList.add('hidden');">
+                            <figcaption class="text-chocolate-light">
+                                <span class="block text-[9px] font-extrabold uppercase tracking-widest">IMAGEM</span>
+                                <span class="text-xs">Enroladinho de Salsicha</span>
+                            </figcaption>
+                        </figure>
+                        <h4 class="mt-4 text-base font-extrabold text-chocolate">Enroladinho de Salsicha</h4>
+                        <p class="mt-1.5 text-xs text-chocolate-light leading-relaxed">Massa folhada dourada envolvendo salsicha suculenta.</p>
+                    </div>
+                    <div class="mt-5 pt-3 border-t border-creme-dark flex items-center justify-between">
+                        <span class="text-xs text-chocolate-light">Valor</span>
+                        <strong class="text-base font-extrabold text-caramelo-dark">R$ 6,50</strong>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         RODAPÉ
+    ====================================================== -->
+    <footer class="bg-chocolate text-creme-dark pt-14 pb-10 px-4 sm:px-6 lg:px-10">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12">
+                <!-- Coluna Marca -->
+                <div>
+                    <div class="flex flex-col leading-none">
+                        <span class="fonte-cursiva text-4xl text-caramelo">Casa</span>
+                        <span class="font-extrabold text-2xl text-branco mt-1">Tortmann</span>
+                    </div>
+
+                    <nav aria-label="Redes sociais" class="mt-6 text-xs space-y-1.5 text-creme-dark">
+                        <p>
+                            <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Instagram</a>
+                            &bull;
+                            <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Facebook</a>
+                        </p>
+                        <p class="mb-0">
+                            <a href="https://wa.me/5551998712345" target="_blank" rel="noopener noreferrer" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">WhatsApp</a>
+                        </p>
+                    </nav>
+                </div>
+
+                <!-- Coluna Navegação -->
+                <div>
+                    <h3 class="text-sm font-extrabold text-caramelo mb-4">Navegação</h3>
+                    <nav aria-label="Navegação do rodapé">
+                        <ul class="space-y-2.5 text-xs sm:text-sm list-none m-0 p-0">
+                            <li><a href="#secao-sobre" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Sobre nós</a></li>
+                            <li><a href="#secao-tortas" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Tortas</a></li>
+                            <li><a href="#secao-bebidas" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Bebidas</a></li>
+                            <li><a href="#secao-salgados" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Salgados</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Coluna Serviços -->
+                <div>
+                    <h3 class="text-sm font-extrabold text-caramelo mb-4">Serviços</h3>
+                    <nav aria-label="Serviços da Casa Tortmann">
+                        <ul class="space-y-2.5 text-xs sm:text-sm list-none m-0 p-0">
+                            <li><a href="#secao-encomendas" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Encomendas</a></li>
+                            <li><a href="#secao-contato" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Contato</a></li>
+                            <li><a href="#secao-localizacao" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Localização</a></li>
+                            <li><a href="#secao-contato" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Eventos corporativos</a></li>
+                            <li><a href="#secao-contato" class="hover:text-branco transition-colors text-decoration-none text-creme-dark">Workshop de confeitaria</a></li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- Coluna Contato -->
+                <div>
+                    <h3 class="text-sm font-extrabold text-caramelo mb-4">Contato</h3>
+                    <ul class="space-y-2.5 text-xs sm:text-sm list-none m-0 p-0">
+                        <li>(51) 3211-4567</li>
+                        <li>(51) 99871-2345</li>
+                        <li>contato@casatortmann.com.br</li>
+                        <li>Seg–Sex: 08h–20h</li>
+                        <li>Sáb: 08h–18h | Dom: 09h–14h</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-chocolate-light/40 text-xs text-creme-dark/80">
+                <p class="mb-0">Casa Tortmann &bull; Artesanal em cada detalhe.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Script do Projeto -->
+    <script src="js/app.js"></script>
+</body>
+
+</html>
